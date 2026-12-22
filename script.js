@@ -480,7 +480,7 @@
   }
 
   const COPY = {
-    no_key: 'Server has no API key yet. Add XAI_API_KEY in the hosting settings and redeploy.',
+    no_key: 'Server has no API key yet. Add GROQ_API_KEY in the hosting settings and redeploy.',
     upstream: 'The signal dropped. Press send to try again.',
     rate_limited: 'Too many transmissions too fast. Wait a moment, then try again.',
     empty_completion: 'Nothing came through. Try rephrasing.',
