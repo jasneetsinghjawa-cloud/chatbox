@@ -5,7 +5,7 @@
   const rnd = (a, b) => a + Math.random() * (b - a);
 
   const GREETING =
-    "Radio check, radio check. This is Anna, third floor. Door's barricaded, tiffin's rationed, and I've got all night. Ask me anything: homework, plans, stories. Over.";
+    "Signal locked. You're through to Anna on Channel 3. It's quiet out here tonight—tell me what's on your mind, and we'll figure it out together.";
   const HISTORY_KEY = 'dead_signal_history_v1';
 
   /* ---------- Audio State & Welcome Sync ---------- */
@@ -582,9 +582,9 @@
     bad_request: 'That message did not go through. Try again.',
   };
   const OFFLINE = [
-    "Copy that. The line to the main server is down, so these are test transmissions only. Check the website's server setup. Over.",
-    'Still on test signal. Barricade is holding, tiffin is rationed. Real replies need the server connected. Over.',
-    'Static on the line. Try again in a little while. Over.',
+    "The signal is fading—this is a local test transmission because the main server isn't connected yet. Check your server setup and try again.",
+    'Still on static here. Connect the backend server to get full replies on Dead Signal.',
+    'Nothing but dead air on the main line right now. Try again in a moment.',
   ];
 
   async function send(raw) {
