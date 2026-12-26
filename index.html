@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dead Signal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Atmospheric background layers -->
+<div class="bg-doll" id="bgDoll" aria-hidden="true"></div>
+<div class="bg-vignette" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+<div class="bg-flicker" id="bgFlicker" aria-hidden="true"></div>
+<canvas class="dust" id="dust" aria-hidden="true"></canvas>
+
+<div class="shell" id="shell">
+  <!-- Top-left sidebar toggle (always accessible) -->
+  <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M2.5 4.25H13.5M2.5 8H13.5M2.5 11.75H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <!-- Collapsible Sidebar -->
+  <aside class="sidebar" id="sidebar" aria-label="Chat history">
+    <div class="sidebar-top">
+      <div class="sidebar-spacer" aria-hidden="true"></div>
+      <button class="new-chat-btn" id="resetBtn" type="button">
+        <span>+ New chat</span>
+      </button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="history-label">HISTORY</div>
+      <div class="history-list" id="historyList" role="list">
+        <p class="history-empty" id="historyEmpty">No past chats yet.</p>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="audio-ctrl">
+        <button class="audio-btn" id="soundBtn" type="button" aria-pressed="true" title="Toggle radio audio">
+          <span class="audio-dot" aria-hidden="true"></span>
+          <span id="soundLabel">Audio on</span>
+        </button>
+        <input class="vol-slider" id="vol" type="range" min="0" max="100" value="80" aria-label="Volume">
+      </div>
+      <div class="channel-meta">CH 3 · THIRD FLOOR · RX</div>
+    </div>
+  </aside>
+
+  <!-- Mobile backdrop when sidebar is open -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <!-- Main Chat Stage -->
+  <main class="main" id="main">
+    <div class="chat-wrap" id="chatWrap">
+      <!-- Hero Header -->
+      <header class="hero" id="hero">
+        <div class="avatar-ring">
+          <img class="avatar-img" src="bg.jpg" alt="Anna">
+          <span class="avatar-pulse" aria-hidden="true"></span>
+        </div>
+        <h1 class="hero-title">How can I help you tonight?</h1>
+      </header>
+
+      <!-- Radio Message Log -->
+      <section class="log" id="log" role="log" aria-live="polite" aria-label="Radio messages"></section>
+
+      <!-- Bottom Dock: Suggestion Chips + Composer -->
+      <div class="dock" id="dock">
+        <div class="chips" id="chips" role="group" aria-label="Suggested prompts">
+          <button class="chip" type="button" data-msg="Tell me a spooky story">Tell me a spooky story</button>
+          <button class="chip" type="button" data-msg="Brainstorm ideas">Brainstorm ideas</button>
+          <button class="chip" type="button" data-msg="Explain something simply">Explain something simply</button>
+          <button class="chip" type="button" data-msg="Write a poem">Write a poem</button>
+          <button class="chip" type="button" data-msg="Help with code">Help with code</button>
+        </div>
+
+        <form class="composer" id="composer" autocomplete="off">
+          <textarea id="msg" rows="1" aria-label="Message Anna" placeholder="Message Anna..." maxlength="4000"></textarea>
+          <button class="send" id="sendBtn" type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- 3-Second Spooky Welcome Overlay -->
+<div class="welcome" id="welcomeOverlay" role="dialog" aria-label="Dead Signal welcome" aria-modal="true">
+  <div class="welcome-doll" aria-hidden="true"></div>
+  <div class="welcome-vignette" aria-hidden="true"></div>
+  <div class="welcome-scanlines" aria-hidden="true"></div>
+  <div class="welcome-flash" aria-hidden="true"></div>
+  <div class="welcome-hud">
+    <span class="welcome-kicker">CH 3 · THIRD FLOOR</span>
+    <h2 class="welcome-title" data-text="DEAD SIGNAL">DEAD SIGNAL</h2>
+    <p class="welcome-sub">STAY QUIET · SIGNAL ACQUIRED</p>
+    <p class="welcome-tap" id="welcomeTap">CLICK ANYWHERE TO TUNE IN</p>
+  </div>
+  <button class="welcome-skip" id="welcomeSkip" type="button" aria-label="Skip welcome">Skip</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
